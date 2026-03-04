@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim WA Tanpa Simpan Kontak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f0f2f5; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Kirim WhatsApp 🚀</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Nomor WhatsApp</label>
+                <input type="tel" id="phone" placeholder="Contoh: 62812345678" 
+                    class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 outline-none transition">
+                <p class="text-xs text-gray-500 mt-1">*Gunakan kode negara (62), bukan 0.</p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Pesan (Opsional)</label>
+                <textarea id="message" rows="3" placeholder="Halo, saya ingin bertanya..." 
+                    class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 outline-none transition"></textarea>
+            </div>
+
+            <button onclick="sendToWhatsApp()" 
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition duration-300 flex items-center justify-center gap-2">
+                <span>Kirim Sekarang</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function sendToWhatsApp() {
+            const phone = document.getElementById('phone').value.replace(/\D/g, '');
+            const message = encodeURIComponent(document.getElementById('message').value);
+
+            if (phone === "") {
+                alert("Masukkan nomor tujuan terlebih dahulu!");
+                return;
+            }
+
+            // Membuka URL API WhatsApp
+            const url = `https://api.whatsapp.com/send?phone=${phone}&text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
